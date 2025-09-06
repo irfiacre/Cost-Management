@@ -1,7 +1,7 @@
-# Eventa - UI
+# eShuli - UI
 
-The UI client for Eventa, a minimal event booking platform where users can browse
-events, book tickets, and manage their bookings.
+A platform that compute costs for different scenarios (class sizes, instructor types, equipment needs), handle budget transfers between departments, and
+calculate metrics like cost-per-credit-hour or facility utilization rates.
 
 ## Setup:
 Requirements:
@@ -10,11 +10,11 @@ Requirements:
 ## Setup
 1. Clone repo:
     ```:bash
-    git clone https://github.com/irfiacre/eventa-ui.git
+    git clone https://github.com/irfiacre/eshuli-ui.git
     ```
 2. cd into the repo:
     ```:bash
-    cd eventa-backend
+    cd eshuli-backend
     ```
 
 3. Install dependencies:
@@ -27,7 +27,7 @@ Requirements:
     npm run build && npm start
     ```
 
-You can find the backend [here](https://github.com/irfiacre/eventa-backend)
+You can find the backend [here](https://github.com/irfiacre/eshuli-backend)
 
 ## Sample Env file 
 > Please note that the file is to be named .env

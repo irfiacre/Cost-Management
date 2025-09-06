@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import UserViewComponent from "@/src/views/navigation/topNavbar/UserViewComponent";
-import ListModel from "../models/ListModel";
+import ListModel from "../models/BudgetModel";
 import Link from "next/link";
 
 const NavigationSection = () => {
@@ -48,7 +48,7 @@ const NavigationSection = () => {
             href="/"
             className="text-primary text-2xl hover:text-primary/75"
           >
-            eVENTA
+            eShuli
           </Link>
         </div>
         <div className="flex flex-row items-center justify-end">

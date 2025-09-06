@@ -25,7 +25,7 @@ export const sendEmail = async ({
 }) => {
   // Setup email data
   let mailOptions = {
-    from: `eVENTA(${SENDER_EMAIL})`,
+    from: `eShuli(${SENDER_EMAIL})`,
     to: email,
     subject: subject,
     html: formatHtmlEmail(title, message),

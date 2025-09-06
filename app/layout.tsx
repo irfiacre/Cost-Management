@@ -5,6 +5,7 @@ import "./globals.css";
 import { primaryColorBg } from "@/constants/values";
 import { ToastContainer } from "react-toastify";
 import Head from "next/head";
+import { SessionProvider } from "next-auth/react";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -21,7 +22,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="alternate icon" href="/favicon.ico" />
-        <title>eVENTA</title>
+        <title>eShuli</title>
       </head>
       <body
         className={nunito.className}
@@ -29,10 +30,10 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <Head>
-          <title>Eventa</title>
+          <title>eShuli</title>
         </Head>
-          <ToastContainer />
-          {children}
+        <ToastContainer />
+        {children}
       </body>
     </html>
   );

@@ -10,6 +10,7 @@ interface InputProps {
   disabled?: boolean;
   inputType?: string;
   containerStyle?: string;
+  id?: string;
 }
 
 const BaseInput = ({
@@ -21,27 +22,21 @@ const BaseInput = ({
   onInputChange,
   disabled,
   inputType,
-  containerStyle
+  containerStyle,
+  id
 }: InputProps) => {
-  const inputID = label ? label.split(" ").join("_").toLowerCase() : "no_label";
-  if (!inputType) {
-    inputType = inputID.includes("email")
-      ? "email"
-      : inputID.includes("password")
-      ? "password"
-      : "text";
-  }
+
   return (
     <div className={`p-3.5 ${containerStyle}`}>
       <label
-        htmlFor={inputID}
+        htmlFor={id}
         className={`block mb-2 ${error && "text-red-500"}`}
       >
         {label} {required && "*"}
       </label>
       <input
         type={inputType}
-        id={inputID}
+        id={id}
         className={`block w-full p-2 ${
           error
             ? "bg-red-50 border border-red-500 text-red-900"

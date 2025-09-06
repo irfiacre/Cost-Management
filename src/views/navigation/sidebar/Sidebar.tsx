@@ -25,7 +25,7 @@ export const Sidebar = () => {
             href="/"
             className="text-primary text-2xl hover:text-primary/75"
           >
-            eVENTA
+            eShuli
           </Link>
         </div>
       </div>

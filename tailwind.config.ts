@@ -15,7 +15,7 @@ const config: Config = {
         taxiMeter: "url('/img/concert.jpg')",
       },
       colors: {
-        primary: "#5bb947",
+        primary: "#6565f1",
         secondary: "#febe61",
         textColor: "#302D5F",
         textLightColor: "#858597",

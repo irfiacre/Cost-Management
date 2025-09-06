@@ -15,7 +15,7 @@ const Footer = () => {
     <footer className="px-36 py-10 bg-primary flex flex-row items-center justify-between max-md:px-5 max-md:flex-wrap max-md:space-y-10">
       <div className="space-y-10">
         <div className="flex items-center">
-          <span className="text-white text-4xl font-semibold">eVENTA</span>
+          <span className="text-white text-4xl font-semibold">eShuli</span>
         </div>
         <div>
           <p className="text-white text-sm">

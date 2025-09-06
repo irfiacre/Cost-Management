@@ -1,56 +1,142 @@
+"use client";
 import AnalyticsCard from "@/src/components/cards/AnalyticsCard";
 import React, { useEffect, useState } from "react";
-import Events from "@/src/components/tables/Events";
-import {
-  // getAnalytics,
-  getEvents,
-  getUserAnalytics,
-  manageEvent,
-} from "@/services/backend";
+import { getEvents, getUserAnalytics } from "@/services/backend";
 import { toast } from "react-toastify";
 import { formatPrice } from "@/util/helpers";
 import Head from "next/head";
+import BaseInput from "@/src/components/inputs/BaseInput";
+import BaseButton from "@/src/components/BaseButton";
+import ListModel from "@/src/components/models/BudgetModel";
+import MetricsDisplay from "@/src/components/tables/MetricsDisplay";
+import {
+  addEnrollmentProjection,
+  addScenario,
+  getScenarios,
+  Scenario,
+} from "@/src/lib/firebaseUtils";
+import { demoScenarios } from "@/src/lib/demoData";
+import {
+  calculateResourceAllocation,
+  generateScenarioName,
+} from "@/src/lib/calculations";
+
+interface EnrollmentType {
+  english: number;
+  englishEnrollment: number;
+  math: number;
+  mathEnrollment: number;
+}
 
 const DashboardPage = () => {
-  const [loading, setLoading] = useState<boolean>(true);
-  const [events, setEvents] = useState<Array<any>>([]);
-  const [refetch, setRefetch] = useState<boolean>(false);
   const [analytics, setAnalytics] = useState<Array<any>>([]);
+  const [open, setOpen] = useState<boolean>(false);
+  const [enrollmentDetails, setEnrollmentDetails] =
+    useState<EnrollmentType | null>(null);
+
+  const [scenarios, setScenarios] = useState<Scenario[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isInitializing, setIsInitializing] = useState(true);
+  const [isDemoMode, setIsDemoMode] = useState(true);
 
   useEffect(() => {
-    // if (userInfo) {
-      (async () => {
-        setLoading(true);
-        const eventsResult = await getEvents();        
-        setEvents(eventsResult);
-        const analyticsResult: any = await getUserAnalytics();
+    const initializeApp = async () => {
+      try {
+        setIsInitializing(true);
+
+        const hasFirebaseConfig =
+          process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID &&
+          process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== "your_project_id";
+
         setAnalytics([
           {
-            title: "Events",
-            count: analyticsResult.events || 0
+            title: "Current Enrollment",
+            count: 0,
           },
           {
-            title: "Bookings",
-            count:  analyticsResult.bookings || 0,
+            title: "Departments",
+            count: "2",
           },
           {
-            title: "Earnings",
-            count: formatPrice(analyticsResult.earnings || 0),
+            title: "Teachers",
+            count: "4",
           },
         ]);
-        setLoading(false);
-      })();
-    // }
-  }, [refetch]);
 
-  const deleteEvent = async (id: string) => {
-    const result = await manageEvent(id, "DELETE");
-    toast.success(`Your event was REMOVED successfuly!`, {
-      hideProgressBar: true,
-      closeOnClick: true,
-      autoClose: 2000,
-    });
-    setRefetch(true);
+        if (!hasFirebaseConfig) {
+          setIsDemoMode(true);
+          setScenarios(demoScenarios);
+        } else {
+          const existingScenarios = await getScenarios();
+          setScenarios(existingScenarios);
+        }
+      } catch (error) {
+        console.error("Error initializing app:", error);
+        setIsDemoMode(true);
+        setScenarios(demoScenarios);
+      } finally {
+        setIsInitializing(false);
+      }
+    };
+
+    initializeApp();
+  }, []);
+
+  const handleCalculate = async (data: EnrollmentType) => {
+    try {
+      setIsLoading(true);
+
+      if (isDemoMode) {
+        const allocationResults = calculateResourceAllocation({
+          englishEnrollment: data.englishEnrollment,
+          mathEnrollment: data.mathEnrollment,
+        });
+
+        const scenarioName = generateScenarioName();
+        const newScenario: Scenario = {
+          id: Date.now().toString(),
+          scenarioName,
+          timestamp: new Date() as any,
+          inputStudents: data.englishEnrollment + data.mathEnrollment,
+          departments: allocationResults,
+        };
+
+        setScenarios((prev) => [newScenario, ...prev]);
+      } else {
+        // // Firebase mode
+        // await addEnrollmentProjection({
+        //   semester: new Date().toLocaleDateString("en-US", {
+        //     year: "numeric",
+        //     month: "long",
+        //   }),
+        //    data.englishEnrollment + data.mathEnrollment,
+        // });
+        // const allocationResults = calculateResourceAllocation({
+        //    data.englishEnrollment + data.mathEnrollment,
+        // });
+        // const scenarioName = generateScenarioName();
+        // const scenarioData = {
+        //   scenarioName,
+        //   inputStudents:  data.englishEnrollment + data.mathEnrollment,
+        //   departments: allocationResults,
+        // };
+        // await addScenario(scenarioData);
+        // const updatedScenarios = await getScenarios();
+        // setScenarios(updatedScenarios);
+      }
+    } catch (error) {
+      console.error("Error calculating allocation:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCloseModel = (data: EnrollmentType | null) => {
+    if (data) {
+      setEnrollmentDetails(data);
+      handleCalculate(data);
+    }
+    setOpen(false);
   };
 
   return (
@@ -58,6 +144,7 @@ const DashboardPage = () => {
       <Head>
         <title>Dashboard</title>
       </Head>
+      {open && <ListModel title="My Booking" handleClose={handleCloseModel} />}
       <div className="flex flex-row flex-wrap justify-start max-md:justify-start items-center gap-5 py-1.5">
         {analytics.map((item) => (
           <div className="w-1/4 py-1.5 max-sm:w-32" key={item.title}>
@@ -67,13 +154,21 @@ const DashboardPage = () => {
       </div>
       <div>
         <h1 className="text-primary text-2xl capitalize pb-4">
-          My Events
+          Budget Management
         </h1>
-        <Events
-          data={events}
-          loading={loading}
-          deleteEvent={deleteEvent}
-        />
+        <div className="w-2/6">
+          {!enrollmentDetails && (
+            <BaseButton
+              text="Add Enrollment"
+              handleSubmit={() => {
+                setOpen(true);
+              }}
+            />
+          )}
+        </div>
+        <div>
+          <MetricsDisplay scenarios={scenarios} isLoading={isLoading} />
+        </div>
       </div>
     </div>
   );

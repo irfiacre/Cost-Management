@@ -11,8 +11,6 @@ const LandingPage = () => {
     <div className="bg-backgroundColor">
       <NavigationSection />
       <TopSection />
-      <SecondSection />
-      <Footer />
     </div>
   );
 };
