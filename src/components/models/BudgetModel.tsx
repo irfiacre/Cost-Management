@@ -4,11 +4,14 @@ import isAuth from "../isAuth";
 import BaseInput from "../inputs/BaseInput";
 import BaseButton from "../BaseButton";
 
-interface EnrollmentType {
-  english: number;
-  englishEnrollment: number;
-  math: number;
-  mathEnrollment: number;
+export interface EnrollmentType {
+  englishEnrollment: number|null;
+  englishTeachers: number|null;
+  englishFacility: number|null;
+
+  mathEnrollment: number|null;
+  mathTeachers: number|null;
+  mathFacility: number|null;
 }
 
 const ConfirmModel = ({
@@ -19,10 +22,12 @@ const ConfirmModel = ({
   handleClose: (data: EnrollmentType) => void;
 }) => {
   const [state, setState] = useState<EnrollmentType>({
-    english: 0,
-    englishEnrollment: 0,
-    math: 0,
-    mathEnrollment: 0,
+    englishEnrollment: null,
+    englishTeachers: null,
+    englishFacility: null,
+    mathEnrollment: null,
+    mathTeachers: null,
+    mathFacility: null
   });
 
   const handleInputChange = (e: any) => {
@@ -39,15 +44,7 @@ const ConfirmModel = ({
       <div className="h-4/5 w-4/5">
         <BaseCard className="p-5 space-y-5 h-full w-full">
           <div>
-            <BaseInput
-              label="English School Fees"
-              value={`${state.english}`}
-              placeholder="Amount"
-              id="english"
-              onInputChange={handleInputChange}
-              required
-              inputType="number"
-            />
+            <h1 className="text-3xl"> English Department</h1>
             <BaseInput
               label="Number of students enrolled"
               value={`${state.englishEnrollment}`}
@@ -57,22 +54,50 @@ const ConfirmModel = ({
               required
               inputType="number"
             />
+            <BaseInput
+              label="Available Teachers"
+              value={`${state.englishTeachers}`}
+              placeholder="Enter available teachers"
+              id="englishTeachers"
+              onInputChange={handleInputChange}
+              inputType="number"
+              required
+            />
+            <BaseInput
+              label="Facility Capacity"
+              value={`${state.englishFacility}`}
+              placeholder="Enter facility student capacity"
+              id="englishFacility"
+              onInputChange={handleInputChange}
+              inputType="number"
+              required
+            />
           </div>
           <div>
-            <BaseInput
-              label="Math School Fees"
-              value={`${state.math}`}
-              placeholder="Amount"
-              id="math"
-              onInputChange={handleInputChange}
-              required
-              inputType="number"
-            />
+            <h1 className="text-3xl">Math Department</h1>
             <BaseInput
               label="Number of students enrolled"
               value={`${state.mathEnrollment}`}
               placeholder="Number of students"
               id="mathEnrollment"
+              onInputChange={handleInputChange}
+              required
+              inputType="number"
+            />
+            <BaseInput
+              label="Available Teachers"
+              value={`${state.mathTeachers}`}
+              placeholder="Amount"
+              id="mathTeachers"
+              onInputChange={handleInputChange}
+              required
+              inputType="number"
+            />
+            <BaseInput
+              label="Facility Capacity"
+              value={`${state.mathFacility}`}
+              placeholder="Amount"
+              id="mathFacility"
               onInputChange={handleInputChange}
               required
               inputType="number"

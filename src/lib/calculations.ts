@@ -1,10 +1,11 @@
-import { Department, Scenario } from "./firebaseUtils";
+import { EnrollmentType } from "../components/models/BudgetModel";
+import { Department } from "./firebaseUtils";
 
-// Constants
-const TEACHER_SALARY = 50000;
-const FACILITY_COST = 10000;
-const EQUIPMENT_COST = 50;
-const CREDITS = 15;
+const TEACHER_SALARY = 2000000;
+const AVG_FACILITY_COST = 100000;
+const EQUIPMENT_COST = 100000;
+const ENGLISHCREDITS = 10;
+const MATHCREDITS = 15;
 
 export const DEPARTMENTS_FIXED: Department[] = [
   { id: "1", name: "Math", availableTeachers: 2, facilityCapacity: 100 },
@@ -14,46 +15,74 @@ export const DEPARTMENTS_FIXED: Department[] = [
 export interface AllocationResult {
   name: string;
   allocatedStudents: number;
+  teachers: number;
   costPerCreditHour: number;
   facilityUtilization: number;
-}
-
-export interface CalculationInput {
-  englishEnrollment: number;
-  mathEnrollment: number;
+  departmentCost: number;
+  projectedRevenue: number;
 }
 
 export const calculateResourceAllocation = (
-  input: CalculationInput
+  input: EnrollmentType
 ): AllocationResult[] => {
-  const { englishEnrollment, mathEnrollment } = input;
+  const {
+    englishEnrollment,
+    englishTeachers,
+    englishFacility,
+    mathEnrollment,
+    mathTeachers,
+    mathFacility,
+  } = input;
+  console.log(
+    "=====",
+    englishEnrollment,
+    englishTeachers,
+    englishFacility,
+    mathEnrollment,
+    mathTeachers,
+    mathFacility
+  );
 
   const results: AllocationResult[] = DEPARTMENTS_FIXED.map((dept) => {
     const totalProjectedStudents =
       dept.name === "English" ? englishEnrollment : mathEnrollment;
-    const totalTeachers = dept.availableTeachers;
-    console.log("--------", dept.availableTeachers, totalTeachers);
 
+    const totalTeachers =
+      dept.name === "English" ? englishTeachers : mathTeachers;
     const allocatedStudents = Math.round(
-      (dept.availableTeachers / totalTeachers) * totalProjectedStudents
+      totalProjectedStudents / totalTeachers
     );
+    const facilityCapacity =
+      dept.name === "English" ? englishFacility : mathFacility;
 
     const totalCost =
-      TEACHER_SALARY + FACILITY_COST + EQUIPMENT_COST * allocatedStudents;
-    const totalCredits = allocatedStudents * CREDITS;
+      TEACHER_SALARY * totalTeachers + AVG_FACILITY_COST + EQUIPMENT_COST;
+
+    const totalCredits =
+      allocatedStudents *
+      (dept.name === "English" ? ENGLISHCREDITS : MATHCREDITS);
     const costPerCreditHour = totalCredits > 0 ? totalCost / totalCredits : 0;
 
-    const facilityUtilization =
-      dept.facilityCapacity > 0 ? allocatedStudents / dept.facilityCapacity : 0;
+    const facilityUtilization = facilityCapacity
+      ? allocatedStudents / facilityCapacity
+      : 0;
+
+    const projectedRevenue =
+      dept.name === "English"
+        ? (englishEnrollment || 0) * totalCredits
+        : (mathEnrollment || 0) * totalCredits;
 
     return {
       name: dept.name,
       allocatedStudents,
-      costPerCreditHour: Math.round(costPerCreditHour * 100) / 100, // Round to 2 decimal places
-      facilityUtilization: Math.round(facilityUtilization * 100) / 100, // Round to 2 decimal places
+      teachers: totalTeachers || 0,
+      costPerCreditHour: Math.round(costPerCreditHour * 100) / 100,
+      facilityUtilization: Math.round(facilityUtilization * 100) / 100,
+      departmentCost: totalCost,
+      projectedRevenue: projectedRevenue,
     };
   });
-  console.log("========", results);
+  console.log("----", results);
 
   return results;
 };

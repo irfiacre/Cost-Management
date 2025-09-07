@@ -7,6 +7,7 @@ import {
   Timestamp 
 } from 'firebase/firestore';
 import { db } from './firebase';
+import { AllocationResult } from './calculations';
 
 // Types
 export interface Department {
@@ -28,12 +29,7 @@ export interface Scenario {
   scenarioName: string;
   timestamp: Timestamp;
   inputStudents: number;
-  departments: {
-    name: string;
-    allocatedStudents: number;
-    costPerCreditHour: number;
-    facilityUtilization: number;
-  }[];
+  departments: AllocationResult[];
 }
 
 // Department operations

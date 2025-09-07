@@ -1,13 +1,11 @@
 "use client";
 import AnalyticsCard from "@/src/components/cards/AnalyticsCard";
 import React, { useEffect, useState } from "react";
-import { getEvents, getUserAnalytics } from "@/services/backend";
 import { toast } from "react-toastify";
 import { formatPrice } from "@/util/helpers";
 import Head from "next/head";
-import BaseInput from "@/src/components/inputs/BaseInput";
 import BaseButton from "@/src/components/BaseButton";
-import ListModel from "@/src/components/models/BudgetModel";
+import BudgetModel, { EnrollmentType } from "@/src/components/models/BudgetModel";
 import MetricsDisplay from "@/src/components/tables/MetricsDisplay";
 import {
   addEnrollmentProjection,
@@ -21,12 +19,6 @@ import {
   generateScenarioName,
 } from "@/src/lib/calculations";
 
-interface EnrollmentType {
-  english: number;
-  englishEnrollment: number;
-  math: number;
-  mathEnrollment: number;
-}
 
 const DashboardPage = () => {
   const [analytics, setAnalytics] = useState<Array<any>>([]);
@@ -87,17 +79,14 @@ const DashboardPage = () => {
       setIsLoading(true);
 
       if (isDemoMode) {
-        const allocationResults = calculateResourceAllocation({
-          englishEnrollment: data.englishEnrollment,
-          mathEnrollment: data.mathEnrollment,
-        });
+        const allocationResults = calculateResourceAllocation(data);
 
         const scenarioName = generateScenarioName();
         const newScenario: Scenario = {
           id: Date.now().toString(),
           scenarioName,
           timestamp: new Date() as any,
-          inputStudents: data.englishEnrollment + data.mathEnrollment,
+          inputStudents: (data.englishEnrollment || 0) + (data.mathEnrollment || 0),
           departments: allocationResults,
         };
 
@@ -144,7 +133,7 @@ const DashboardPage = () => {
       <Head>
         <title>Dashboard</title>
       </Head>
-      {open && <ListModel title="My Booking" handleClose={handleCloseModel} />}
+      {open && <BudgetModel title="My Booking" handleClose={handleCloseModel} />}
       <div className="flex flex-row flex-wrap justify-start max-md:justify-start items-center gap-5 py-1.5">
         {analytics.map((item) => (
           <div className="w-1/4 py-1.5 max-sm:w-32" key={item.title}>

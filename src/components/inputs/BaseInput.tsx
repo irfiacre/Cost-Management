@@ -23,21 +23,17 @@ const BaseInput = ({
   disabled,
   inputType,
   containerStyle,
-  id
+  id,
 }: InputProps) => {
-
   return (
-    <div className={`p-3.5 ${containerStyle}`}>
-      <label
-        htmlFor={id}
-        className={`block mb-2 ${error && "text-red-500"}`}
-      >
+    <div className={`px-3.5 py-2 ${containerStyle}`}>
+      <label htmlFor={id} className={`block mb-2 ${error && "text-red-500"}`}>
         {label} {required && "*"}
       </label>
       <input
         type={inputType}
         id={id}
-        className={`block w-full p-2 ${
+        className={`block w-full p-1 ${
           error
             ? "bg-red-50 border border-red-500 text-red-900"
             : "border border-borderColorLight focus:bg-white focus:border-borderColorLight"
@@ -48,7 +44,6 @@ const BaseInput = ({
         onChange={onInputChange}
         disabled={disabled}
       />
-      {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
     </div>
   );
 };
