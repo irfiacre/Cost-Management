@@ -1,6 +1,6 @@
 import React from "react";
+import { oAuthSignIn } from "@/src/lib/utils";
 import BaseButton from "../BaseButton";
-import Link from "next/link";
 
 const TopSection = () => {
   return (
@@ -15,20 +15,15 @@ const TopSection = () => {
       <div>
         <div className="ml-5 px-5 py-2 -mt-44 z-40 absolute text-center max-md:ml-5 max-md:px-5 max-md:-mt-28">
           <span className="text-white text-5xl font-semibold max-md:text-lg">
-            Manage Your School!
+            Budgeting for Your school!
           </span>
         </div>
       </div>
       <div>
-        <Link
-          // href={"http://localhost:8080/"}
-          // target="_blank"
-          href={"/dashboard"}
-          className="w-full text-white bg-primary hover:bg-primaryDark focus:outline-none font-medium rounded-md text-md text-center px-5 py-2 disabled:bg-borderColorLight"
-
-        >
-          Login with Injira
-        </Link>
+        <BaseButton
+          text="Login with Injira"
+          handleSubmit={async () => await oAuthSignIn()}
+        />
       </div>
     </section>
   );

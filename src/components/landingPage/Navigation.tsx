@@ -72,24 +72,6 @@ const NavigationSection = () => {
               )}
             </div>
           )}
-
-          {user ? (
-            <UserViewComponent
-              user={user}
-              isActive={isActive}
-              handleDropdown={handleDropdown}
-              handleLogout={handleLogout}
-            />
-          ) : (
-            <button
-              type="button"
-              onClick={() => handleLogin()}
-              className="text-primary hover:text-primary/50 focus:outline-none font-medium rounded-lg text-md text-center py-2.5 px-5"
-            >
-              Login
-            </button>
-          )}
-
           <div className="mr-6 flex flex-row gap-3 items-center text-primary text-pretty"></div>
         </div>
       </div>

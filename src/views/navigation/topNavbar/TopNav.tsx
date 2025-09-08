@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import UserViewComponent from "./UserViewComponent";
 import isAuth from "@/src/components/isAuth";
 
-const TopNav = ({ user, title }: { user: any; title: string }) => {
+const TopNav = ({ user }: { user: any}) => {
   const router = useRouter()
   const params: any = useParams();
   const [isActive, handleDropdown] = useState(false);
@@ -16,14 +16,7 @@ const TopNav = ({ user, title }: { user: any; title: string }) => {
   };
 
   useEffect(() => {
-    const currentUrl = window.location.href.split("/");
-    setCurrentTitle(
-      params.id
-        ? `Property (${params.id?.substring(0, 50)})`
-        : currentUrl[currentUrl.length - 1]
-        ? currentUrl[currentUrl.length - 1]
-        : "overview"
-    );
+    setCurrentTitle(user.role === "admin"? "school budgeting":"department overview");
   }, [params]);
 
   return (
@@ -31,7 +24,7 @@ const TopNav = ({ user, title }: { user: any; title: string }) => {
       <h1 className="text-primary text-2xl capitalize">{currentTitle}</h1>
       <div className="mr-6 flex flex-row gap-3 items-center text-notificationIconColor">
         <div className="">
-          {user?.firstName}
+          {`${user?.firstName} ${user?.lastName}`}
         </div>
         <div>|</div>
         <UserViewComponent

@@ -18,9 +18,10 @@ import {
   calculateResourceAllocation,
   generateScenarioName,
 } from "@/src/lib/calculations";
+import isAuth from "@/src/components/isAuth";
 
 
-const DashboardPage = () => {
+const DashboardPage = ({ user }: { user: any}) => {
   const [analytics, setAnalytics] = useState<Array<any>>([]);
   const [open, setOpen] = useState<boolean>(false);
   const [enrollmentDetails, setEnrollmentDetails] =
@@ -35,14 +36,12 @@ const DashboardPage = () => {
     const initializeApp = async () => {
       try {
         setIsInitializing(true);
-
         const hasFirebaseConfig =
           process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID &&
           process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== "your_project_id";
-
-        setAnalytics([
+        setAnalytics(user.role === "admin"? [
           {
-            title: "Current Enrollment",
+            title: "Total Students Enrolled",
             count: 0,
           },
           {
@@ -53,7 +52,10 @@ const DashboardPage = () => {
             title: "Teachers",
             count: "4",
           },
-        ]);
+        ]:[{
+            title: "Total Students Enrolled",
+            count: 0,
+          },]);
 
         if (!hasFirebaseConfig) {
           setIsDemoMode(true);
@@ -163,4 +165,4 @@ const DashboardPage = () => {
   );
 };
 
-export default DashboardPage;
+export default (DashboardPage);

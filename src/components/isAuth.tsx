@@ -1,23 +1,19 @@
 "use client";
+import React from "react";
+import Cookies from "js-cookie";
 import { redirect } from "next/navigation";
-import React, { useEffect, useState } from "react";
 
 export default function isAuth(Component: any) {
   return function IsAuth(props: any) {
-    const [user, setUser] = useState(null);
-    // useEffect(() => {
-    //   const userStr: any = localStorage.getItem("userDetails");
-    //   if (userStr) {
-    //     setUser(JSON.parse(userStr));
-    //   } else {
-    //     return redirect("/auth");
-    //   }
-    // }, []);
+    const user = {}
+    // let user: any = Cookies.get("userCookie");
+    // console.log("============", Cookies.get());
 
     // if (!user) {
-    //   return null;
+    //   return redirect("/");
     // }
-
+    
+    // user = JSON.parse(user);
     return <Component user={user} {...props} />;
   };
 }
